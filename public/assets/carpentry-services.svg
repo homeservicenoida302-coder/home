@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Carpentry Services">
+  <defs>
+    <linearGradient id="carpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#carpBg)" />
+  <circle cx="140" cy="100" r="90" fill="#fde68a" opacity="0.4" />
+  <circle cx="515" cy="295" r="85" fill="#93c5fd" opacity="0.35" />
+  <!-- Wooden Door & Carpenter Tools -->
+  <rect x="235" y="62" width="170" height="225" rx="12" fill="#b45309" />
+  <rect x="255" y="84" width="130" height="82" rx="6" fill="#d97706" />
+  <rect x="255" y="180" width="130" height="84" rx="6" fill="#d97706" />
+  <circle cx="384" cy="176" r="10" fill="#facc15" />
+  <!-- Ruler / Hammer Accent -->
+  <rect x="115" y="140" width="84" height="84" rx="18" fill="#ffffff" stroke="#0b4f9f" stroke-width="5" />
+  <path d="M138 196 l34-34 m-26-8 l18 18 m-4-22 l14 14" stroke="#0b4f9f" stroke-width="6" stroke-linecap="round" />
+  <text x="320" y="348" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#073670">Carpentry, Door &amp; Lock Fix • Noida</text>
+</svg>

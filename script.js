@@ -26,6 +26,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const addressError = document.getElementById("addressError");
   const currentYearEl = document.getElementById("currentYear");
 
+  // Resilient fallback for all images so broken image icons never appear
+  const inlineFallbackSvg =
+    "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">` +
+        `<rect width="640" height="400" fill="#eaf2ff"/>` +
+        `<rect x="255" y="115" width="130" height="130" rx="24" fill="#0b4f9f"/>` +
+        `<path d="M280 180 L320 144 L360 180 V222 H280 Z" fill="none" stroke="#facc15" stroke-width="8" stroke-linejoin="round"/>` +
+        `<text x="320" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#073670">Noida Home Services</text>` +
+      `</svg>`
+    );
+
+  document.querySelectorAll("img").forEach((img) => {
+    const applyFallback = () => {
+      const stage = img.dataset.fallbackStage || "0";
+      if (stage === "0") {
+        img.dataset.fallbackStage = "1";
+        img.src = "./public/assets/fallback-service.svg";
+      } else if (stage === "1") {
+        img.dataset.fallbackStage = "2";
+        img.src = inlineFallbackSvg;
+      }
+    };
+    img.addEventListener("error", applyFallback);
+    if (img.complete && img.naturalWidth === 0) {
+      applyFallback();
+    }
+  });
+
   if (currentYearEl) {
     currentYearEl.textContent = String(new Date().getFullYear());
   }
