@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Home Service</string>
+    <string name="brand_title">HOME SERVICE</string>
+    <string name="noida_only_badge">Noida Only</string>
+    <string name="noida_service_notice">Service Available Only in Noida, UP</string>
+    <string name="hero_heading">Expert Home Services, On Your Demands</string>
+    <string name="hero_subheading">Your Home, Our Priority — Exclusively in Noida</string>
+    <string name="search_placeholder">Search AC Repair, Kitchen Cleaning, Sofa Cleaning…</string>
+    <string name="owner_name">Shailendra Rajput</string>
+    <string name="helpline_number">+91 9569841887</string>
+    <string name="owner_email">homeservicenoida302@gmail.com</string>
+    <string name="owner_address">S/O: Maharam, Village Dharmaipurwa, Satoura, PO: Sataura, Dist: Kannauj, Uttar Pradesh - 209731</string>
+</resources>

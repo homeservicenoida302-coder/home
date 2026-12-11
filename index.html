@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Noida Home Services (noidahomeservices.in) — Reliable plumbing, electrical, AC & appliance repair, deep cleaning, and carpentry across all Noida sectors."
+  />
+  <title>Noida Home Services | Trusted Home Repair &amp; Cleaning in Noida</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 1. HEADER / NAVIGATION -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Noida Home Services Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Noida Home Services</strong>
+          <small>noidahomeservices.in</small>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Toggle navigation menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#why-us" class="nav-link">Why Us</a>
+        <a href="#book-now" class="nav-cta">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="location-pill">Serving All Sectors of Noida, UP</span>
+          <h1>Reliable Home Services in Noida, Right at Your Doorstep</h1>
+          <p class="hero-subtitle">
+            From urgent plumbing and electrical fixes to AC &amp; appliance repair,
+            deep home cleaning, and skilled carpentry—get verified technicians on time
+            with upfront pricing.
+          </p>
+          <div class="hero-actions">
+            <a href="#book-now" class="btn btn-primary">Book a Service Now</a>
+            <a href="tel:+919569841887" class="btn btn-outline">Call +91 9569841887</a>
+          </div>
+          <div class="hero-highlights">
+            <div><strong>60 Min</strong><span>Quick Arrival</span></div>
+            <div><strong>100%</strong><span>Verified Staff</span></div>
+            <div><strong>30-Day</strong><span>Work Warranty</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Popular Noida Service Categories">
+          <h2>Popular Requests in Noida</h2>
+          <ul class="quick-list">
+            <li><span>Plumbing &amp; Tap Repair</span><strong>From &#8377;49</strong></li>
+            <li><span>Electrician &amp; Fan Fix</span><strong>From &#8377;149</strong></li>
+            <li><span>AC &amp; Appliance Repair</span><strong>From &#8377;349</strong></li>
+            <li><span>Kitchen &amp; Sofa Cleaning</span><strong>From &#8377;349</strong></li>
+            <li><span>Carpenter Door &amp; Lock</span><strong>From &#8377;199</strong></li>
+          </ul>
+          <a href="#services" class="card-link">Explore all services &rarr;</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Services</span>
+          <h2>Complete Home Care Across Noida</h2>
+          <p>Choose a category or select any service below to schedule a technician visit.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter home services">
+          <button type="button" class="filter-btn active" data-filter="all">All Services</button>
+          <button type="button" class="filter-btn" data-filter="plumbing">Plumbing</button>
+          <button type="button" class="filter-btn" data-filter="electrical">Electrical</button>
+          <button type="button" class="filter-btn" data-filter="appliance">Appliances</button>
+          <button type="button" class="filter-btn" data-filter="cleaning">Cleaning</button>
+          <button type="button" class="filter-btn" data-filter="carpentry">Carpentry</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <article class="service-card" data-category="plumbing">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+            <h3>Plumbing Services</h3>
+            <p>
+              Tap repair &amp; installation, mixer faucet servicing, pipe leakage fixes,
+              drain unclogging, and water pressure restoration.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;49</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="Plumbing Services">
+                Book Plumbing
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="electrical">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+              </svg>
+            </div>
+            <h3>Electrical Services</h3>
+            <p>
+              Switchboard &amp; socket repair, ceiling fan fitting, MCB tripping diagnostics,
+              inverter setup, and safe home wiring checks.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;149</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="Electrical Services">
+                Book Electrician
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="appliance">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="10" rx="2" />
+                <path d="M6 18h12" />
+                <path d="M8 14v4" />
+                <path d="M16 14v4" />
+              </svg>
+            </div>
+            <h3>AC &amp; Appliance Repair</h3>
+            <p>
+              Split &amp; window AC jet servicing, gas check, washing machine repair,
+              refrigerator cooling fixes, and microwave servicing.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;349</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="AC & Appliance Repair">
+                Book Repair
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="cleaning">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.8L20 10.7l-5.1 3.7 1.9 5.9L12 16.6l-4.8 3.7 1.9-5.9L4 10.7l6.1-1.9z" />
+              </svg>
+            </div>
+            <h3>Kitchen &amp; Home Cleaning</h3>
+            <p>
+              Deep kitchen degreasing, chimney cleaning, bathroom descaling, sofa &amp;
+              mattress vacuum shampooing, and balcony wash.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;349</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="Kitchen & Home Cleaning">
+                Book Cleaning
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="carpentry">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 12l-8.5 8.5a2.12 2.12 0 0 1-3-3L12 9" />
+                <path d="M17.64 15L22 10.64" />
+                <path d="M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91" />
+              </svg>
+            </div>
+            <h3>Carpentry Services</h3>
+            <p>
+              Wooden door alignment, mortise lock &amp; handle repair, cupboard hinge
+              replacement, drawer channels, and furniture assembly.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;199</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="Carpentry Services">
+                Book Carpenter
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card" data-category="cleaning">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10z" />
+                <path d="M9 10V6a3 3 0 0 1 6 0v4" />
+              </svg>
+            </div>
+            <h3>Sofa &amp; Mattress Care</h3>
+            <p>
+              Multi-stage HEPA vacuuming, fabric-safe foam shampooing, stain removal,
+              and odor sanitization for sofas, beds, and carpets.
+            </p>
+            <div class="service-meta">
+              <span class="price-tag">Starts at &#8377;269</span>
+              <button type="button" class="btn btn-sm book-service-btn" data-service="Sofa & Mattress Care">
+                Book Sofa Care
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US / TRUST SECTION -->
+    <section class="section section-alt" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Choose Us</span>
+          <h2>Built for Peace of Mind in Noida</h2>
+          <p>Every visit follows strict quality, safety, and pricing standards.</p>
+        </div>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-badge">01</div>
+            <h3>Verified Professionals</h3>
+            <p>
+              All technicians are background-verified, trained on modern tools, and
+              experienced in Noida apartments and independent homes.
+            </p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-badge">02</div>
+            <h3>Transparent Pricing</h3>
+            <p>
+              Clear upfront rate card with zero hidden inspection surprises. Pay via
+              UPI, cash, or card only after service completion.
+            </p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-badge">03</div>
+            <h3>Quick Local Response</h3>
+            <p>
+              Dedicated teams stationed across Sector 15, 18, 50, 62, 75, 137, and
+              Noida Extension for fast same-day arrival.
+            </p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-badge">04</div>
+            <h3>30-Day Service Assurance</h3>
+            <p>
+              If an issue recurs within 30 days of our workmanship, our specialist
+              revisits promptly at no extra labor charge.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICE BOOKING / INQUIRY FORM -->
+    <section class="section" id="book-now">
+      <div class="container booking-layout">
+        <div class="booking-info">
+          <span class="eyebrow">Book Online</span>
+          <h2>Schedule Your Home Service in Noida</h2>
+          <p>
+            Fill out your details and preferred time slot. Our coordinator will confirm
+            your booking promptly by phone or WhatsApp.
+          </p>
+          <ul class="contact-highlights">
+            <li><strong>Service Area:</strong> All Noida Sectors &amp; Greater Noida West</li>
+            <li><strong>Helpline &amp; WhatsApp:</strong> <a href="tel:+919569841887">+91 9569841887</a></li>
+            <li><strong>Email:</strong> <a href="mailto:homeservicenoida302@gmail.com">homeservicenoida302@gmail.com</a></li>
+            <li><strong>Timings:</strong> 8:00 AM – 8:00 PM (All 7 Days)</li>
+          </ul>
+        </div>
+
+        <div class="booking-card">
+          <form id="bookingForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Full Name <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="customerName"
+                  name="customerName"
+                  placeholder="Enter your full name"
+                  required
+                />
+                <small class="error-msg" id="nameError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="customerPhone">Phone Number <span aria-hidden="true">*</span></label>
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  name="customerPhone"
+                  placeholder="10-digit mobile number"
+                  maxlength="10"
+                  required
+                />
+                <small class="error-msg" id="phoneError"></small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="serviceSelect">Select Service <span aria-hidden="true">*</span></label>
+                <select id="serviceSelect" name="serviceSelect" required>
+                  <option value="">-- Choose a Service --</option>
+                  <option value="Plumbing Services">Plumbing Services</option>
+                  <option value="Electrical Services">Electrical Services</option>
+                  <option value="AC & Appliance Repair">AC &amp; Appliance Repair</option>
+                  <option value="Kitchen & Home Cleaning">Kitchen &amp; Home Cleaning</option>
+                  <option value="Carpentry Services">Carpentry Services</option>
+                  <option value="Sofa & Mattress Care">Sofa &amp; Mattress Care</option>
+                </select>
+                <small class="error-msg" id="serviceError"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="preferredTime">Preferred Time <span aria-hidden="true">*</span></label>
+                <select id="preferredTime" name="preferredTime" required>
+                  <option value="">-- Select Time Slot --</option>
+                  <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+                  <option value="Afternoon (12:00 PM – 3:00 PM)">Afternoon (12:00 PM – 3:00 PM)</option>
+                  <option value="Evening (3:00 PM – 6:00 PM)">Evening (3:00 PM – 6:00 PM)</option>
+                  <option value="Urgent / Same-Day Visit">Urgent / Same-Day Visit</option>
+                </select>
+                <small class="error-msg" id="timeError"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="addressArea">Address / Noida Sector <span aria-hidden="true">*</span></label>
+              <textarea
+                id="addressArea"
+                name="addressArea"
+                rows="3"
+                placeholder="e.g., Flat 402, Tower B, Sector 62, Noida"
+                required
+              ></textarea>
+              <small class="error-msg" id="addressError"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              Confirm Booking Request
+            </button>
+          </form>
+
+          <div class="confirmation-box" id="confirmationBox" hidden aria-live="polite">
+            <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+            <h3>Booking Request Received!</h3>
+            <p id="confirmationSummary"></p>
+            <div class="confirm-actions">
+              <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                Send Details on WhatsApp
+              </a>
+              <button type="button" id="newBookingBtn" class="btn btn-outline">
+                Book Another Service
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>Noida Home Services</h3>
+        <p>
+          Trusted doorstep plumbing, electrical, appliance repair, home cleaning,
+          and carpentry services across Noida, Uttar Pradesh.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#book-now">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Details</h4>
+        <ul>
+          <li>Website: noidahomeservices.in</li>
+          <li>Phone: <a href="tel:+919569841887">+91 9569841887</a></li>
+          <li>Email: <a href="mailto:homeservicenoida302@gmail.com">homeservicenoida302@gmail.com</a></li>
+          <li>Service Area: Noida, Uttar Pradesh</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="currentYear">2026</span> Noida Home Services (noidahomeservices.in). All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>

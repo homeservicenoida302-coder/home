@@ -1,0 +1,6 @@
+{
+  "name": "Home Service",
+  "description": "Noida home services booking app for AC repair, kitchen & bathroom cleaning, sofa cleaning, plumbing, electrical & carpentry by Shailendra Rajput.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
