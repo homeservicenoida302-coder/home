@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Carpet Deep Cleaning">
+  <rect width="640" height="400" fill="#fefce8" />
+  <rect x="130" y="95" width="380" height="205" rx="18" fill="#0b4f9f" />
+  <rect x="158" y="122" width="324" height="151" rx="10" fill="#1d63dc" stroke="#facc15" stroke-width="5" />
+  <circle cx="320" cy="197" r="42" fill="#eaf2ff" opacity="0.9" />
+  <path d="M304 197 l12 12 l22-24" fill="none" stroke="#0b4f9f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="320" y="355" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#073670">Carpet &amp; Dining Extraction</text>
+</svg>

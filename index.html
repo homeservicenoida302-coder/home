@@ -2,454 +2,1238 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    name="description"
-    content="Noida Home Services (noidahomeservices.in) — Reliable plumbing, electrical, AC & appliance repair, deep cleaning, and carpentry across all Noida sectors."
-  />
-  <title>Noida Home Services | Trusted Home Repair &amp; Cleaning in Noida</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>URBANFIX — Professional Home Services in Noida</title>
   <link rel="icon" type="image/jpeg" href="./public/assets/brand-logo.jpg" />
-  <link rel="stylesheet" href="./styles.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            royal: { DEFAULT: '#0B5ED7', dark: '#084298', light: '#E8F1FF' },
+            navy: { DEFAULT: '#0F172A', soft: '#1E293B' },
+            surface: '#F4F6FA'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #F4F6FA; color: #0F172A; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .banner-track { display: flex; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .banner-slide { min-width: 100%; flex-shrink: 0; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-modal { animation: fadeSlideUp 0.25s ease-out forwards; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+    }
+  </style>
 </head>
-<body>
-  <!-- 1. HEADER / NAVIGATION -->
-  <header class="site-header" id="top">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Noida Home Services Home">
-        <span class="brand-mark">
-          <img
-            src="./public/assets/brand-logo.jpg"
-            alt="Noida Home Services logo"
-            class="brand-logo-img"
-            width="40"
-            height="40"
-          />
-        </span>
-        <span class="brand-text">
-          <strong>Noida Home Services</strong>
-          <small>noidahomeservices.in</small>
-        </span>
+<body class="pb-24 md:pb-12">
+
+  <!-- TOP DEMO & ROLE SWITCHER BAR -->
+  <div class="bg-navy text-white text-[11px] py-1.5 px-3 flex items-center justify-between no-print">
+    <div class="flex items-center gap-2 truncate">
+      <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="truncate">Noida Sectors 9–123 • <strong>100% Cash on Delivery (COD)</strong></span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button onclick="navigate('admin')" class="bg-amber-400 text-navy font-extrabold px-2 py-0.5 rounded text-[10px] hover:bg-amber-300 transition">Admin Panel (/admin)</button>
+      <button onclick="navigate('employee')" class="bg-white/15 text-white font-semibold px-2 py-0.5 rounded text-[10px] hover:bg-white/25 transition">Technician</button>
+    </div>
+  </div>
+
+  <!-- 1. STICKY WHITE NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/80 shadow-xs no-print">
+    <div class="max-w-5xl mx-auto px-3.5 h-15 py-2.5 flex items-center justify-between gap-2">
+      <!-- Left: Custom URBANFIX Logo -->
+      <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-2 group shrink-0">
+        <div class="flex items-center">
+          <span class="bg-royal text-white font-extrabold text-base sm:text-lg tracking-tight px-2 py-0.5 rounded-l-md">URBAN</span>
+          <span class="bg-amber-400 text-navy font-extrabold text-base sm:text-lg tracking-tight px-2 py-0.5 rounded-r-md">FIX</span>
+        </div>
+        <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-widest text-slate-400 border-l border-slate-200 pl-2">Noida Home Experts</span>
       </a>
 
-      <button
-        type="button"
-        class="nav-toggle"
-        id="navToggle"
-        aria-expanded="false"
-        aria-controls="primaryNav"
-        aria-label="Toggle navigation menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="primary-nav" id="primaryNav" aria-label="Primary Navigation">
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#why-us" class="nav-link">Why Us</a>
-        <a href="#book-now" class="nav-cta">Book Now</a>
-      </nav>
+      <!-- Right: Cart + Login / Sign Up + Hamburger Menu -->
+      <div class="flex items-center gap-2">
+        <button id="headerCartBtn" onclick="openCartModal()" class="relative p-2 rounded-lg text-navy hover:bg-slate-100 transition cursor-pointer" aria-label="View Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="headerCartBadge" class="hidden absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[10px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button id="headerAuthBtn" onclick="handleHeaderAuthClick()" class="bg-royal hover:bg-royal-dark active:scale-[0.98] text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-xs transition cursor-pointer">
+          Login / Sign Up
+        </button>
+        <button onclick="toggleDrawer(true)" aria-label="Open Menu" class="p-2 rounded-lg text-navy hover:bg-slate-100 active:bg-slate-200 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- 2. HERO SECTION -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="location-pill">Serving All Sectors of Noida, UP</span>
-          <h1>Reliable Home Services in Noida, Right at Your Doorstep</h1>
-          <p class="hero-subtitle">
-            From urgent plumbing and electrical fixes to AC &amp; appliance repair,
-            deep home cleaning, and skilled carpentry—get verified technicians on time
-            with upfront pricing.
-          </p>
-          <div class="hero-actions">
-            <a href="#book-now" class="btn btn-primary">Book a Service Now</a>
-            <a href="tel:+919569841887" class="btn btn-outline">Call +91 9569841887</a>
-          </div>
-          <div class="hero-highlights">
-            <div><strong>60 Min</strong><span>Quick Arrival</span></div>
-            <div><strong>100%</strong><span>Verified Staff</span></div>
-            <div><strong>30-Day</strong><span>Work Warranty</span></div>
-          </div>
+  <!-- LIVE SMS OTP SIMULATION BANNER -->
+  <div id="smsToastContainer" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-md pointer-events-none"></div>
+
+  <!-- MAIN APPLICATION VIEWPORT -->
+  <main id="appRoot"></main>
+
+  <!-- STICKY MOBILE BOTTOM CART BAR -->
+  <div id="bottomCartBar" class="fixed bottom-0 left-0 right-0 z-30 hidden bg-royal text-white px-4 py-3 shadow-2xl border-t border-blue-700 no-print">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <button onclick="openCartModal()" class="text-left flex items-center gap-2.5">
+        <span class="bg-white/15 px-2.5 py-1 rounded-lg font-extrabold text-sm" id="bottomCartCount">0</span>
+        <div>
+          <p class="text-sm font-extrabold leading-tight" id="bottomCartTotal">₹0</p>
+          <p class="text-[11px] text-blue-100">Tap to review cart • 100% COD</p>
         </div>
-
-        <aside class="hero-card" aria-label="Popular Noida Service Categories">
-          <div class="hero-card-media">
-            <img
-              src="./public/assets/hero-technician.jpg"
-              alt="Verified Noida Home Services technician with toolkit"
-              class="hero-card-img"
-              loading="eager"
-            />
-          </div>
-          <h2>Popular Requests in Noida</h2>
-          <ul class="quick-list">
-            <li><span>Plumbing &amp; Tap Repair</span><strong>From &#8377;49</strong></li>
-            <li><span>Electrician &amp; Fan Fix</span><strong>From &#8377;149</strong></li>
-            <li><span>AC &amp; Appliance Repair</span><strong>From &#8377;349</strong></li>
-            <li><span>Kitchen &amp; Sofa Cleaning</span><strong>From &#8377;349</strong></li>
-            <li><span>Carpenter Door &amp; Lock</span><strong>From &#8377;199</strong></li>
-          </ul>
-          <a href="#services" class="card-link">Explore all services &rarr;</a>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 3. SERVICES SECTION -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Our Services</span>
-          <h2>Complete Home Care Across Noida</h2>
-          <p>Choose a category or select any service below to schedule a technician visit.</p>
-        </div>
-
-        <div class="filter-bar" role="tablist" aria-label="Filter home services">
-          <button type="button" class="filter-btn active" data-filter="all">All Services</button>
-          <button type="button" class="filter-btn" data-filter="plumbing">Plumbing</button>
-          <button type="button" class="filter-btn" data-filter="electrical">Electrical</button>
-          <button type="button" class="filter-btn" data-filter="appliance">Appliances</button>
-          <button type="button" class="filter-btn" data-filter="cleaning">Cleaning</button>
-          <button type="button" class="filter-btn" data-filter="carpentry">Carpentry</button>
-        </div>
-
-        <div class="services-grid" id="servicesGrid">
-          <article class="service-card" data-category="plumbing">
-            <div class="service-media">
-              <img
-                src="./public/assets/plumbing-services.svg"
-                alt="Plumbing Services in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>Plumbing Services</h3>
-            <p>
-              Tap repair &amp; installation, mixer faucet servicing, pipe leakage fixes,
-              drain unclogging, and water pressure restoration.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;49</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="Plumbing Services">
-                Book Plumbing
-              </button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="electrical">
-            <div class="service-media">
-              <img
-                src="./public/assets/electrical-services.svg"
-                alt="Electrical Services in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>Electrical Services</h3>
-            <p>
-              Switchboard &amp; socket repair, ceiling fan fitting, MCB tripping diagnostics,
-              inverter setup, and safe home wiring checks.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;149</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="Electrical Services">
-                Book Electrician
-              </button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="appliance">
-            <div class="service-media">
-              <img
-                src="./public/assets/ac-appliance-repair.jpg"
-                alt="AC and Appliance Repair in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>AC &amp; Appliance Repair</h3>
-            <p>
-              Split &amp; window AC jet servicing, gas check, washing machine repair,
-              refrigerator cooling fixes, and microwave servicing.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;349</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="AC & Appliance Repair">
-                Book Repair
-              </button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="cleaning">
-            <div class="service-media">
-              <img
-                src="./public/assets/kitchen-cleaning.jpg"
-                alt="Kitchen and Home Deep Cleaning in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>Kitchen &amp; Home Cleaning</h3>
-            <p>
-              Deep kitchen degreasing, chimney cleaning, bathroom descaling, sofa &amp;
-              mattress vacuum shampooing, and balcony wash.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;349</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="Kitchen & Home Cleaning">
-                Book Cleaning
-              </button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="carpentry">
-            <div class="service-media">
-              <img
-                src="./public/assets/carpentry-services.svg"
-                alt="Carpentry Services in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>Carpentry Services</h3>
-            <p>
-              Wooden door alignment, mortise lock &amp; handle repair, cupboard hinge
-              replacement, drawer channels, and furniture assembly.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;199</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="Carpentry Services">
-                Book Carpenter
-              </button>
-            </div>
-          </article>
-
-          <article class="service-card" data-category="cleaning">
-            <div class="service-media">
-              <img
-                src="./public/assets/sofa-mattress-care.jpg"
-                alt="Sofa and Mattress Cleaning in Noida"
-                class="service-img"
-                loading="lazy"
-              />
-            </div>
-            <h3>Sofa &amp; Mattress Care</h3>
-            <p>
-              Multi-stage HEPA vacuuming, fabric-safe foam shampooing, stain removal,
-              and odor sanitization for sofas, beds, and carpets.
-            </p>
-            <div class="service-meta">
-              <span class="price-tag">Starts at &#8377;269</span>
-              <button type="button" class="btn btn-sm book-service-btn" data-service="Sofa & Mattress Care">
-                Book Sofa Care
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. WHY CHOOSE US / TRUST SECTION -->
-    <section class="section section-alt" id="why-us">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Why Choose Us</span>
-          <h2>Built for Peace of Mind in Noida</h2>
-          <p>Every visit follows strict quality, safety, and pricing standards.</p>
-        </div>
-
-        <div class="trust-grid">
-          <div class="trust-card">
-            <div class="trust-badge">01</div>
-            <h3>Verified Professionals</h3>
-            <p>
-              All technicians are background-verified, trained on modern tools, and
-              experienced in Noida apartments and independent homes.
-            </p>
-          </div>
-          <div class="trust-card">
-            <div class="trust-badge">02</div>
-            <h3>Transparent Pricing</h3>
-            <p>
-              Clear upfront rate card with zero hidden inspection surprises. Pay via
-              UPI, cash, or card only after service completion.
-            </p>
-          </div>
-          <div class="trust-card">
-            <div class="trust-badge">03</div>
-            <h3>Quick Local Response</h3>
-            <p>
-              Dedicated teams stationed across Sector 15, 18, 50, 62, 75, 137, and
-              Noida Extension for fast same-day arrival.
-            </p>
-          </div>
-          <div class="trust-card">
-            <div class="trust-badge">04</div>
-            <h3>30-Day Service Assurance</h3>
-            <p>
-              If an issue recurs within 30 days of our workmanship, our specialist
-              revisits promptly at no extra labor charge.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. SERVICE BOOKING / INQUIRY FORM -->
-    <section class="section" id="book-now">
-      <div class="container booking-layout">
-        <div class="booking-info">
-          <span class="eyebrow">Book Online</span>
-          <h2>Schedule Your Home Service in Noida</h2>
-          <p>
-            Fill out your details and preferred time slot. Our coordinator will confirm
-            your booking promptly by phone or WhatsApp.
-          </p>
-          <div class="booking-preview-card">
-            <img
-              src="./public/assets/bathroom-cleaning.jpg"
-              alt="Clean modern bathroom serviced by Noida Home Services"
-              class="booking-preview-img"
-              loading="lazy"
-            />
-          </div>
-          <ul class="contact-highlights">
-            <li><strong>Service Area:</strong> All Noida Sectors &amp; Greater Noida West</li>
-            <li><strong>Helpline &amp; WhatsApp:</strong> <a href="tel:+919569841887">+91 9569841887</a></li>
-            <li><strong>Email:</strong> <a href="mailto:homeservicenoida302@gmail.com">homeservicenoida302@gmail.com</a></li>
-            <li><strong>Timings:</strong> 8:00 AM – 8:00 PM (All 7 Days)</li>
-          </ul>
-        </div>
-
-        <div class="booking-card">
-          <form id="bookingForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="customerName">Full Name <span aria-hidden="true">*</span></label>
-                <input
-                  type="text"
-                  id="customerName"
-                  name="customerName"
-                  placeholder="Enter your full name"
-                  required
-                />
-                <small class="error-msg" id="nameError"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="customerPhone">Phone Number <span aria-hidden="true">*</span></label>
-                <input
-                  type="tel"
-                  id="customerPhone"
-                  name="customerPhone"
-                  placeholder="10-digit mobile number"
-                  maxlength="10"
-                  required
-                />
-                <small class="error-msg" id="phoneError"></small>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="serviceSelect">Select Service <span aria-hidden="true">*</span></label>
-                <select id="serviceSelect" name="serviceSelect" required>
-                  <option value="">-- Choose a Service --</option>
-                  <option value="Plumbing Services">Plumbing Services</option>
-                  <option value="Electrical Services">Electrical Services</option>
-                  <option value="AC & Appliance Repair">AC &amp; Appliance Repair</option>
-                  <option value="Kitchen & Home Cleaning">Kitchen &amp; Home Cleaning</option>
-                  <option value="Carpentry Services">Carpentry Services</option>
-                  <option value="Sofa & Mattress Care">Sofa &amp; Mattress Care</option>
-                </select>
-                <small class="error-msg" id="serviceError"></small>
-              </div>
-
-              <div class="form-group">
-                <label for="preferredTime">Preferred Time <span aria-hidden="true">*</span></label>
-                <select id="preferredTime" name="preferredTime" required>
-                  <option value="">-- Select Time Slot --</option>
-                  <option value="Morning (9:00 AM – 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
-                  <option value="Afternoon (12:00 PM – 3:00 PM)">Afternoon (12:00 PM – 3:00 PM)</option>
-                  <option value="Evening (3:00 PM – 6:00 PM)">Evening (3:00 PM – 6:00 PM)</option>
-                  <option value="Urgent / Same-Day Visit">Urgent / Same-Day Visit</option>
-                </select>
-                <small class="error-msg" id="timeError"></small>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="addressArea">Address / Noida Sector <span aria-hidden="true">*</span></label>
-              <textarea
-                id="addressArea"
-                name="addressArea"
-                rows="3"
-                placeholder="e.g., Flat 402, Tower B, Sector 62, Noida"
-                required
-              ></textarea>
-              <small class="error-msg" id="addressError"></small>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">
-              Confirm Booking Request
-            </button>
-          </form>
-
-          <div class="confirmation-box" id="confirmationBox" hidden aria-live="polite">
-            <div class="confirm-icon" aria-hidden="true">&#10003;</div>
-            <h3>Booking Request Received!</h3>
-            <p id="confirmationSummary"></p>
-            <div class="confirm-actions">
-              <a id="whatsappConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-                Send Details on WhatsApp
-              </a>
-              <button type="button" id="newBookingBtn" class="btn btn-outline">
-                Book Another Service
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 6. FOOTER -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h3>Noida Home Services</h3>
-        <p>
-          Trusted doorstep plumbing, electrical, appliance repair, home cleaning,
-          and carpentry services across Noida, Uttar Pradesh.
-        </p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#why-us">Why Choose Us</a></li>
-          <li><a href="#book-now">Book Now</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact Details</h4>
-        <ul>
-          <li>Website: noidahomeservices.in</li>
-          <li>Phone: <a href="tel:+919569841887">+91 9569841887</a></li>
-          <li>Email: <a href="mailto:homeservicenoida302@gmail.com">homeservicenoida302@gmail.com</a></li>
-          <li>Service Area: Noida, Uttar Pradesh</li>
-        </ul>
-      </div>
+      </button>
+      <button onclick="openCheckoutModal()" class="bg-amber-400 hover:bg-amber-300 text-navy font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition cursor-pointer">
+        Proceed to Book →
+      </button>
     </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>&copy; <span id="currentYear">2026</span> Noida Home Services (noidahomeservices.in). All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  </div>
 
-  <script src="./script.js"></script>
+  <!-- FLOATING WHATSAPP & CALL SUPPORT BUTTONS -->
+  <div id="floatingSupportBtns" class="fixed bottom-20 right-4 z-40 flex flex-col gap-2.5 no-print">
+    <a href="tel:+919569841887" title="Call URBANFIX Support" class="w-12 h-12 rounded-full bg-royal text-white shadow-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+      </svg>
+    </a>
+    <a href="https://wa.me/919569841887?text=Hello%20URBANFIX%20Noida%2C%20I%20want%20to%20book%20a%20home%20service." target="_blank" rel="noopener" title="WhatsApp Support +91 9569841887" class="w-13 h-13 p-3 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition">
+      <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- SLIDE-OVER HAMBURGER NAVIGATION DRAWER -->
+  <div id="navDrawer" class="fixed inset-0 z-50 hidden no-print">
+    <div onclick="toggleDrawer(false)" class="absolute inset-0 bg-navy/60 backdrop-blur-xs"></div>
+    <aside class="relative ml-auto w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="p-4 bg-royal text-white flex items-center justify-between">
+          <div>
+            <div class="flex items-center">
+              <span class="bg-white text-royal font-extrabold text-base px-2 py-0.5 rounded-l">URBAN</span>
+              <span class="bg-amber-400 text-navy font-extrabold text-base px-2 py-0.5 rounded-r">FIX</span>
+            </div>
+            <p class="text-[11px] text-blue-100 mt-1">Noida Sectors 9–123 • COD Available</p>
+          </div>
+          <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white">✕</button>
+        </div>
+
+        <div id="drawerUserCard" class="p-3.5 bg-slate-50 border-b border-slate-200"></div>
+
+        <nav class="p-2.5 space-y-1 text-sm font-semibold text-navy">
+          <button onclick="navigate('home'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal-light hover:text-royal flex items-center gap-3">🏠 Home</button>
+          <button onclick="navigate('all-services'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal-light hover:text-royal flex items-center gap-3">🛠️ All Services (35 Packages)</button>
+          <button onclick="navigate('my-bookings'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal-light hover:text-royal flex items-center gap-3">📋 My Bookings &amp; Invoices</button>
+          <button onclick="navigate('my-account'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-royal-light hover:text-royal flex items-center gap-3">👤 My Profile &amp; Addresses</button>
+          <hr class="my-2 border-slate-200">
+          <button onclick="navigate('about'); toggleDrawer(false)" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center gap-3">🏢 About URBANFIX</button>
+          <button onclick="navigate('contact'); toggleDrawer(false)" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center gap-3">📞 Contact Support</button>
+          <button onclick="navigate('privacy'); toggleDrawer(false)" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center gap-3">🔒 Privacy Policy</button>
+          <button onclick="navigate('terms'); toggleDrawer(false)" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-100 text-slate-600 flex items-center gap-3">📄 Terms &amp; Conditions</button>
+          <hr class="my-2 border-slate-200">
+          <button onclick="navigate('admin'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 flex items-center justify-between">
+            <span>⚙️ Admin Panel (/admin)</span>
+            <span class="text-[10px] bg-amber-400 text-navy font-extrabold px-1.5 py-0.5 rounded">PIN: 1234</span>
+          </button>
+          <button onclick="navigate('employee'); toggleDrawer(false)" class="w-full text-left px-3 py-2.5 rounded-lg bg-slate-100 text-navy flex items-center justify-between">
+            <span>👷 Technician Dashboard</span>
+            <span class="text-[10px] bg-navy text-white px-1.5 py-0.5 rounded">STAFF</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 text-xs text-slate-500">
+        <p class="font-bold text-navy">Need Urgent Help?</p>
+        <p class="mt-0.5">Call / WhatsApp: <a href="tel:+919569841887" class="text-royal font-bold">+91 9569841887</a></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- UNIVERSAL MODAL CONTAINER (Booking Wizard, OTP Login, Service Editor, Invoice) -->
+  <div id="modalRoot" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-navy/65 backdrop-blur-xs overflow-y-auto no-print"></div>
+
+  <script>
+    // =========================================================================
+    // 1. GUARANTEED LOCAL ASSETS IN ./public/assets/ + INLINE SVG FALLBACK
+    // =========================================================================
+    const INLINE_FALLBACK_SVG =
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400">' +
+        '<rect width="640" height="400" fill="#E8F1FF"/>' +
+        '<rect x="255" y="115" width="130" height="130" rx="24" fill="#0B5ED7"/>' +
+        '<path d="M280 180 L320 144 L360 180 V222 H280 Z" fill="none" stroke="#FACC15" stroke-width="8" stroke-linejoin="round"/>' +
+        '<text x="320" y="310" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#084298">URBANFIX • Noida</text>' +
+        '</svg>'
+      );
+
+    function imgErrorHandler(img) {
+      const stage = img.dataset.fallbackStage || "0";
+      if (stage === "0") {
+        img.dataset.fallbackStage = "1";
+        img.src = "./public/assets/fallback-service.svg";
+      } else if (stage === "1") {
+        img.dataset.fallbackStage = "2";
+        img.src = INLINE_FALLBACK_SVG;
+      }
+    }
+
+    const PHOTOS = {
+      heroTechnician: "./public/assets/hero-technician.jpg",
+
+      // Bathroom Cleaning Set (9)
+      bathMoveIn:     "./public/assets/bathroom-cleaning.jpg",
+      bathDeep1:      "./public/assets/bathroom-cleaning.jpg",
+      bathDeep2:      "./public/assets/bathroom-cleaning.jpg",
+      bathDeep3:      "./public/assets/bathroom-cleaning.jpg",
+      bathDeep4:      "./public/assets/bathroom-cleaning.jpg",
+      wcWashbasin:    "./public/assets/bathroom-cleaning.jpg",
+      wcOnly:         "./public/assets/bathroom-cleaning.jpg",
+      ceilingFan:     "./public/assets/fan-exhaust.svg",
+      exhaustFan:     "./public/assets/fan-exhaust.svg",
+
+      // Kitchen Cleaning Set (6)
+      kitchenClassic: "./public/assets/kitchen-cleaning.jpg",
+      kitchenDeep:    "./public/assets/kitchen-cleaning.jpg",
+      chimneyOnly:    "./public/assets/chimney-cleaning.svg",
+      fridgeClean:    "./public/assets/fridge-microwave.svg",
+      microwaveClean: "./public/assets/fridge-microwave.svg",
+      chimneyStove:   "./public/assets/chimney-cleaning.svg",
+
+      // Sofa, Carpet, Mattress & Dining Cleaning Set (14)
+      sofa1:          "./public/assets/sofa-mattress-care.jpg",
+      sofa3:          "./public/assets/sofa-mattress-care.jpg",
+      sofa4:          "./public/assets/sofa-mattress-care.jpg",
+      sofa5:          "./public/assets/sofa-mattress-care.jpg",
+      sofa6:          "./public/assets/sofa-mattress-care.jpg",
+      sofa7:          "./public/assets/sofa-mattress-care.jpg",
+      carpetXS:       "./public/assets/carpet-cleaning.svg",
+      carpetSmall:    "./public/assets/carpet-cleaning.svg",
+      carpetMed:      "./public/assets/carpet-cleaning.svg",
+      mattressSingle: "./public/assets/sofa-mattress-care.jpg",
+      mattressDouble: "./public/assets/sofa-mattress-care.jpg",
+      upholBedSingle: "./public/assets/sofa-mattress-care.jpg",
+      upholBedDouble: "./public/assets/sofa-mattress-care.jpg",
+      dining4Chair:   "./public/assets/carpet-cleaning.svg",
+
+      // Plumber Services Set (6)
+      plumberExpert:  "./public/assets/plumbing-services.svg",
+      tapRepair:      "./public/assets/plumbing-services.svg",
+      tapReplace:     "./public/assets/plumbing-services.svg",
+      lowPressure:    "./public/assets/plumbing-services.svg",
+      tapInstall:     "./public/assets/plumbing-services.svg",
+      wallMixer:      "./public/assets/plumbing-services.svg"
+    };
+
+    const ICONS = {
+      bathroom: `<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><path d="M8 24h32v6a8 8 0 01-8 8H16a8 8 0 01-8-8v-6z"/><path d="M12 24V12a4 4 0 014-4h2a4 4 0 014 4v2"/><path d="M14 38v4M34 38v4M22 17v2M26 19v2"/></svg>`,
+      kitchen:  `<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="3"/><path d="M8 22h32M24 22v18M15 15h4M29 15h4M15 29h4M29 29h4"/></svg>`,
+      sofa:     `<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><path d="M10 22V14a4 4 0 014-4h20a4 4 0 014 4v8"/><path d="M6 22h6v10h24V22h6v12a2 2 0 01-2 2H8a2 2 0 01-2-2V22z"/><path d="M12 36v4M36 36v4"/></svg>`,
+      plumber:  `<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><circle cx="20" cy="14" r="5"/><path d="M11 36v-6a7 7 0 017-7h4a7 7 0 017 7v6"/><path d="M35 14a4 4 0 00-4 4v14a3 3 0 006 0V18a4 4 0 00-2-4z"/></svg>`,
+      carpet:   `<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="2"/><rect x="15" y="15" width="18" height="18"/><path d="M7 14h3M7 24h3M7 34h3M38 14h3M38 24h3M38 34h3"/></svg>`,
+      appliance:`<svg class="w-10 h-10 stroke-navy" fill="none" stroke-width="1.6" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="36" rx="3"/><path d="M12 18h24M17 12h3M17 24h3"/></svg>`
+    };
+
+    const NOIDA_SECTORS = Array.from({ length: 115 }, (_, i) => `Sector ${i + 9}, Noida`);
+
+    // =========================================================================
+    // 2. INITIAL STATE WITH ALL 35 EXACT USER-SPECIFIED PACKAGES & PRICES
+    // =========================================================================
+    const DEFAULT_STATE = {
+      categories: [
+        { id: 'cat-bathroom', name: 'Bathroom Cleaning', icon: 'bathroom', order: 1, active: true },
+        { id: 'cat-kitchen',  name: 'Kitchen Cleaning',  icon: 'kitchen',  order: 2, active: true },
+        { id: 'cat-sofa',     name: 'Sofa Cleaning',     icon: 'sofa',     order: 3, active: true },
+        { id: 'cat-plumber',  name: 'Plumber',           icon: 'plumber',  order: 4, active: true }
+      ],
+      services: [
+        {
+          id: 'srv-bathroom',
+          categoryId: 'cat-bathroom',
+          name: 'Bathroom Cleaning',
+          icon: 'bathroom',
+          photo: PHOTOS.bathDeep1,
+          tagline: 'Hard-water stain removal, tile scrubbing & steam sanitization',
+          description: 'Complete bathroom descaling, floor machine scrubbing, WC & washbasin disinfection, exhaust and ceiling fan dusting by trained Noida hygiene specialists.',
+          active: true,
+          order: 1,
+          packages: [
+            { id: 'pkg-b1', name: 'Move in bathroom cleaning', price: 549, duration: '90 mins', photo: PHOTOS.bathMoveIn, desc: 'Empty/new home complete bathroom descaling, acid-free stain removal & sanitization.' },
+            { id: 'pkg-b2', name: 'Deep bathroom cleaning', price: 449, duration: '75 mins', photo: PHOTOS.bathDeep1, desc: '1 Bathroom deep scrubbing of wall tiles, floor, WC, washbasin, mirror & fittings.' },
+            { id: 'pkg-b3', name: '2deep bathroom cleaning', price: 799, duration: '140 mins', photo: PHOTOS.bathDeep2, desc: 'Combo deep cleaning for 2 bathrooms with hard-water descaling & germ disinfection.' },
+            { id: 'pkg-b4', name: '3deep bathroom cleaning', price: 1149, duration: '200 mins', photo: PHOTOS.bathDeep3, desc: 'Value pack deep cleaning for 3 bathrooms including fittings polish & floor scrubbing.' },
+            { id: 'pkg-b5', name: '4 Deep bathroom cleaning', price: 1449, duration: '260 mins', photo: PHOTOS.bathDeep4, desc: 'Full villa/4BHK 4-bathroom deep cleaning & steam sanitization.' },
+            { id: 'pkg-b6', name: 'Wc and washbasin cleaning', price: 149, duration: '30 mins', photo: PHOTOS.wcWashbasin, desc: 'Targeted stain removal and hospital-grade disinfection of WC pot & washbasin.' },
+            { id: 'pkg-b7', name: 'Wc cleaning', price: 99, duration: '20 mins', photo: PHOTOS.wcOnly, desc: 'Quick western/Indian toilet bowl descaling, rim scrubbing & sanitization.' },
+            { id: 'pkg-b8', name: 'Ceiling fan cleaning', price: 59, duration: '15 mins', photo: PHOTOS.ceilingFan, desc: 'Dry & wet blade degreasing and motor dust wipe-down.' },
+            { id: 'pkg-b9', name: 'Exhaust cleaning', price: 99, duration: '25 mins', photo: PHOTOS.exhaustFan, desc: 'Heavy grease & dust removal from bathroom or kitchen exhaust fan blades & louver.' }
+          ]
+        },
+        {
+          id: 'srv-kitchen',
+          categoryId: 'cat-kitchen',
+          name: 'Kitchen Cleaning',
+          icon: 'kitchen',
+          photo: PHOTOS.kitchenClassic,
+          tagline: 'Chimney degreasing, cabinet wipe-down & appliance sanitization',
+          description: 'Food-safe degreasing of kitchen tiles, slab, sink, chimney filters, fridge, microwave and gas stove by trained Noida kitchen hygiene experts.',
+          active: true,
+          order: 2,
+          packages: [
+            { id: 'pkg-k1', name: 'Classic kitchen cleaning', price: 699, duration: '90 mins', photo: PHOTOS.kitchenClassic, desc: 'Platform, gas stove, wall tiles, sink & exterior cabinet degreasing and mopping.' },
+            { id: 'pkg-k2', name: 'Deep kitchen cleaning', price: 1299, duration: '180 mins', photo: PHOTOS.kitchenDeep, desc: 'All-in-one full kitchen deep cleaning: chimney, stove, tiles, cabinets, sink & appliances.' },
+            { id: 'pkg-k3', name: 'Chimney cleaning', price: 299, duration: '60 mins', photo: PHOTOS.chimneyOnly, desc: 'Hot-water degreaser soak for baffle/mesh filters, suction hood & oil tray cleanup.' },
+            { id: 'pkg-k4', name: 'Fridge cleaning', price: 299, duration: '45 mins', photo: PHOTOS.fridgeClean, desc: 'Interior shelves, crisper box, rubber gasket mold removal & odor-free sanitization.' },
+            { id: 'pkg-k5', name: 'Microwave cleaning', price: 199, duration: '35 mins', photo: PHOTOS.microwaveClean, desc: 'Cavity carbon splatter softening, turntable tray wash & exterior glass polish.' },
+            { id: 'pkg-k6', name: 'Chimney and stove cleaning', price: 499, duration: '90 mins', photo: PHOTOS.chimneyStove, desc: 'Complete chimney filter/hood degreasing paired with 2/3/4-burner hob deep clean.' }
+          ]
+        },
+        {
+          id: 'srv-sofa',
+          categoryId: 'cat-sofa',
+          name: 'Sofa, Carpet & Mattress Cleaning',
+          icon: 'sofa',
+          photo: PHOTOS.sofa3,
+          tagline: 'HEPA dry vacuuming, foam shampoo & injection-extraction',
+          description: 'Deep upholstery sanitization for sofas, carpets, mattresses, upholstered beds and dining chairs using fabric-safe shampoos and wet-dry extraction.',
+          active: true,
+          order: 3,
+          packages: [
+            { id: 'pkg-s1',  name: '1 seater sofa cleaning', price: 120, duration: '30 mins', photo: PHOTOS.sofa1, desc: 'Single armchair or 1-seater sofa deep vacuum, foam scrub & extraction.' },
+            { id: 'pkg-s2',  name: '3seater sofa deep cleaning', price: 299, duration: '45 mins', photo: PHOTOS.sofa3, desc: '3-seater fabric or leatherette sofa deep cleaning & deodorizing.' },
+            { id: 'pkg-s3',  name: '4 seater sofa deep cleaning', price: 399, duration: '55 mins', photo: PHOTOS.sofa4, desc: '4-seater sofa deep dust-mite vacuum, spot stain removal & wet suction.' },
+            { id: 'pkg-s4',  name: '5seater sofa deep cleaning', price: 499, duration: '65 mins', photo: PHOTOS.sofa5, desc: '5-seater L-shape or 3+1+1 sofa set complete shampoo extraction.' },
+            { id: 'pkg-s5',  name: '6seater sofa Deep cleaning', price: 599, duration: '75 mins', photo: PHOTOS.sofa6, desc: '6-seater sectional sofa deep sanitization with quick-dry extraction.' },
+            { id: 'pkg-s6',  name: '7seater sofa Deep cleaning', price: 699, duration: '90 mins', photo: PHOTOS.sofa7, desc: 'Full 7-seater living room upholstery restoration & allergen removal.' },
+            { id: 'pkg-s7',  name: 'Extra small size carpet Deep cleaning (25 sq ft)', price: 199, duration: '30 mins', photo: PHOTOS.carpetXS, desc: 'Runner or bedside rug up to 25 sq ft deep vacuuming & rotary foam wash.' },
+            { id: 'pkg-s8',  name: 'Small size carpet cleaning', price: 299, duration: '45 mins', photo: PHOTOS.carpetSmall, desc: 'Small living room carpet shampooing & grime extraction.' },
+            { id: 'pkg-s9',  name: 'Medium size carpet cleaning', price: 499, duration: '60 mins', photo: PHOTOS.carpetMed, desc: 'Medium rug deep pile cleaning & anti-allergen treatment.' },
+            { id: 'pkg-s10', name: 'Single bed mattress cleaning', price: 290, duration: '35 mins', photo: PHOTOS.mattressSingle, desc: 'Both-side single bed mattress dust mite extraction & sanitization.' },
+            { id: 'pkg-s11', name: 'Double bed mattress cleaning', price: 499, duration: '50 mins', photo: PHOTOS.mattressDouble, desc: 'Queen/King mattress deep vacuum, stain spotting & fresh deodorizing.' },
+            { id: 'pkg-s12', name: 'Upholstered single bed deep cleaning', price: 399, duration: '60 mins', photo: PHOTOS.upholBedSingle, desc: 'Fabric headboard, side rails & single mattress complete deep clean.' },
+            { id: 'pkg-s13', name: 'Upholstered double bed deep cleaning', price: 599, duration: '90 mins', photo: PHOTOS.upholBedDouble, desc: 'Double upholstered bed headboard, frame & mattress full extraction.' },
+            { id: 'pkg-s14', name: 'Dining table cleaning 4 chair set', price: 299, duration: '45 mins', photo: PHOTOS.dining4Chair, desc: 'Cushioned dining chair upholstery wash + table surface sanitization.' }
+          ]
+        },
+        {
+          id: 'srv-plumber',
+          categoryId: 'cat-plumber',
+          name: 'Plumber',
+          icon: 'plumber',
+          photo: PHOTOS.plumberExpert,
+          tagline: 'Tap repair, faucet mixer, leakage & water pressure solutions',
+          description: 'Fast, verified Noida plumbers for dripping taps, new tap installation, low water pressure flushing and hot/cold wall mixer repair.',
+          active: true,
+          order: 4,
+          packages: [
+            { id: 'pkg-p1', name: 'Book a plumbing expert', price: 149, duration: '30 mins', photo: PHOTOS.plumberExpert, desc: 'On-site leakage, pipeline or sanitary fitting diagnosis by a verified plumber.' },
+            { id: 'pkg-p2', name: 'Tap repair', price: 99, duration: '25 mins', photo: PHOTOS.tapRepair, desc: 'Fixes dripping tap, loose spindle or worn-out washer for kitchen/bath taps.' },
+            { id: 'pkg-p3', name: 'Tap replacement', price: 149, duration: '30 mins', photo: PHOTOS.tapReplace, desc: 'Safe removal of old rusted tap & leak-proof installation of new tap.' },
+            { id: 'pkg-p4', name: 'Fix low water pressure', price: 199, duration: '45 mins', photo: PHOTOS.lowPressure, desc: 'Aerator, angle-cock, shower head & inlet sediment blockage clearing.' },
+            { id: 'pkg-p5', name: 'Tap installation', price: 99, duration: '25 mins', photo: PHOTOS.tapInstall, desc: 'Precision Teflon-sealed fitting of new bib cock, pillar cock or health faucet.' },
+            { id: 'pkg-p6', name: 'Wall mount mixer faucet installation', price: 299, duration: '45 mins', photo: PHOTOS.wallMixer, desc: 'Hot/cold wall mixer faucet alignment, eccentric leg-bend & leak-proof sealing.' }
+          ]
+        }
+      ]
+    };
+
+    const STORAGE_KEYS = {
+      STATE: 'urbanfix_state_v3',
+      CART: 'urbanfix_cart_v3',
+      USER: 'urbanfix_user_v2',
+      BOOKINGS: 'urbanfix_bookings_v2',
+      ADMIN_UNLOCKED: 'urbanfix_admin_v2'
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    let appState = loadJSON(STORAGE_KEYS.STATE, DEFAULT_STATE);
+    let cart = loadJSON(STORAGE_KEYS.CART, {});
+    let currentUser = loadJSON(STORAGE_KEYS.USER, null);
+    let bookings = loadJSON(STORAGE_KEYS.BOOKINGS, []);
+    let adminUnlocked = sessionStorage.getItem(STORAGE_KEYS.ADMIN_UNLOCKED) === '1';
+
+    let currentRoute = 'home';
+    let currentServiceId = null;
+    let searchQuery = '';
+    let bannerIndex = 0;
+    let bannerTimer = null;
+
+    // Normalize any legacy remote URLs in cached state to local ./public/assets/ paths
+    (function sanitizeCachedPhotos() {
+      const defaultsMap = {};
+      DEFAULT_STATE.services.forEach(s => {
+        defaultsMap[s.id] = s.photo;
+        s.packages.forEach(p => { defaultsMap[p.id] = p.photo; });
+      });
+      let changed = false;
+      appState.services.forEach(s => {
+        if (!s.photo || s.photo.startsWith('http')) {
+          s.photo = defaultsMap[s.id] || './public/assets/fallback-service.svg';
+          changed = true;
+        }
+        s.packages.forEach(p => {
+          if (!p.photo || p.photo.startsWith('http')) {
+            p.photo = defaultsMap[p.id] || s.photo || './public/assets/fallback-service.svg';
+            changed = true;
+          }
+        });
+      });
+      if (changed) saveJSON(STORAGE_KEYS.STATE, appState);
+    })();
+
+    // =========================================================================
+    // 3. HELPERS (CART, NAVIGATION, SMS OTP TOAST, DRAWER, MODAL)
+    // =========================================================================
+    function getAllPackages() {
+      const list = [];
+      appState.services.forEach(srv => {
+        if (!srv.active) return;
+        srv.packages.forEach(pkg => {
+          list.push({ ...pkg, serviceId: srv.id, serviceName: srv.name, categoryId: srv.categoryId });
+        });
+      });
+      return list;
+    }
+
+    function getCartItems() {
+      const all = getAllPackages();
+      return Object.entries(cart)
+        .filter(([, qty]) => qty > 0)
+        .map(([pkgId, qty]) => {
+          const pkg = all.find(p => p.id === pkgId);
+          return pkg ? { pkg, qty, lineTotal: pkg.price * qty } : null;
+        })
+        .filter(Boolean);
+    }
+
+    function updateCartUI() {
+      const items = getCartItems();
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+
+      const badge = document.getElementById('headerCartBadge');
+      const bottomBar = document.getElementById('bottomCartBar');
+      const floatBtns = document.getElementById('floatingSupportBtns');
+
+      if (count > 0) {
+        badge.textContent = count;
+        badge.classList.remove('hidden');
+        bottomBar.classList.remove('hidden');
+        document.getElementById('bottomCartCount').textContent = `${count} item${count > 1 ? 's' : ''}`;
+        document.getElementById('bottomCartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+        floatBtns.classList.remove('bottom-4');
+        floatBtns.classList.add('bottom-20');
+      } else {
+        badge.classList.add('hidden');
+        bottomBar.classList.add('hidden');
+        floatBtns.classList.remove('bottom-20');
+        floatBtns.classList.add('bottom-4');
+      }
+    }
+
+    function addToCart(pkgId) {
+      cart[pkgId] = (cart[pkgId] || 0) + 1;
+      saveJSON(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+      renderCurrentRoute();
+    }
+
+    function decCart(pkgId) {
+      if (!cart[pkgId]) return;
+      if (cart[pkgId] <= 1) delete cart[pkgId];
+      else cart[pkgId] -= 1;
+      saveJSON(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+      renderCurrentRoute();
+    }
+
+    function showToast(html, durationMs = 5500) {
+      const container = document.getElementById('smsToastContainer');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-navy text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl border border-amber-400/50 mb-2 animate-modal';
+      el.innerHTML = html;
+      container.innerHTML = '';
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, durationMs);
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('navDrawer');
+      if (open) {
+        renderDrawerUserCard();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderDrawerUserCard() {
+      const el = document.getElementById('drawerUserCard');
+      if (currentUser) {
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-sm text-navy">${escapeHtml(currentUser.name)}</p>
+              <p class="text-xs text-slate-500">+91 ${escapeHtml(currentUser.phone)} • ${escapeHtml(currentUser.sector || 'Noida')}</p>
+            </div>
+            <button onclick="logoutUser()" class="text-xs font-bold text-red-600 hover:underline">Logout</button>
+          </div>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="font-bold text-sm text-navy">Welcome to URBANFIX</p>
+              <p class="text-xs text-slate-500">Sign in with Mobile OTP for quick booking</p>
+            </div>
+            <button onclick="toggleDrawer(false); openAuthModal()" class="bg-royal text-white text-xs font-bold px-3 py-1.5 rounded-lg">Login</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateHeaderAuthBtn() {
+      const btn = document.getElementById('headerAuthBtn');
+      btn.textContent = currentUser ? `Hi, ${currentUser.name.split(' ')[0]}` : 'Login / Sign Up';
+    }
+
+    function handleHeaderAuthClick() {
+      if (currentUser) navigate('my-account');
+      else openAuthModal();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveJSON(STORAGE_KEYS.USER, null);
+      updateHeaderAuthBtn();
+      toggleDrawer(false);
+      if (currentRoute === 'my-account') navigate('home');
+      else renderCurrentRoute();
+    }
+
+    function openModal(html) {
+      const modal = document.getElementById('modalRoot');
+      modal.innerHTML = `<div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto animate-modal relative">${html}</div>`;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('modalRoot');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.innerHTML = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 4. ROUTER & VIEWS
+    // =========================================================================
+    function navigate(route, param = null) {
+      currentRoute = route;
+      currentServiceId = param;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderCurrentRoute();
+    }
+
+    function renderCurrentRoute() {
+      const root = document.getElementById('appRoot');
+      if (bannerTimer) { clearInterval(bannerTimer); bannerTimer = null; }
+
+      switch (currentRoute) {
+        case 'home':         root.innerHTML = renderHomeView(); startBannerSlider(); break;
+        case 'all-services': root.innerHTML = renderAllServicesView(); break;
+        case 'service':      root.innerHTML = renderServiceDetailView(currentServiceId); break;
+        case 'my-bookings':  root.innerHTML = renderMyBookingsView(); break;
+        case 'my-account':   root.innerHTML = renderMyAccountView(); break;
+        case 'about':        root.innerHTML = renderInfoView('About URBANFIX Noida', 'URBANFIX brings verified home hygiene, plumbing, and appliance specialists directly to Noida Sectors 9–123 with transparent upfront rates and 100% Cash on Delivery.'); break;
+        case 'contact':      root.innerHTML = renderContactView(); break;
+        case 'privacy':      root.innerHTML = renderInfoView('Privacy Policy', 'URBANFIX respects your privacy. Customer name, mobile number, and Noida address are used strictly to dispatch verified technicians and share booking invoices.'); break;
+        case 'terms':        root.innerHTML = renderInfoView('Terms & Conditions', 'All listed rates apply within Noida Sectors 9–123. Payment is collected via Cash or UPI after service completion (100% COD). Any additional spare parts are quoted transparently before replacement.'); break;
+        case 'admin':        root.innerHTML = renderAdminView(); break;
+        case 'employee':     root.innerHTML = renderEmployeeView(); break;
+        default:             root.innerHTML = renderHomeView(); startBannerSlider();
+      }
+      updateCartUI();
+      updateHeaderAuthBtn();
+    }
+
+    function renderHomeView() {
+      const activeServices = appState.services.filter(s => s.active).sort((a, b) => a.order - b.order);
+      const searchMatches = searchQuery.trim()
+        ? getAllPackages().filter(p =>
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.serviceName.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+        : [];
+
+      const banners = [
+        { title: 'Deep Bathroom & Kitchen Cleaning', badge: 'NOIDA SPECIAL • COD', sub: 'Sparkling tiles, chimney degreasing & germ sanitization', photo: PHOTOS.kitchenClassic, srvId: 'srv-kitchen' },
+        { title: 'Sofa, Mattress & Carpet Extraction', badge: 'SAME-DAY ARRIVAL', sub: 'HEPA vacuuming & foam shampoo starting at ₹120', photo: PHOTOS.sofa3, srvId: 'srv-sofa' },
+        { title: 'Verified Plumbers in Noida', badge: 'STARTS AT ₹99', sub: 'Tap repair, low water pressure & mixer installation', photo: PHOTOS.plumberExpert, srvId: 'srv-plumber' }
+      ];
+
+      return `
+        <!-- HERO BANNER -->
+        <section class="bg-gradient-to-br from-navy via-royal-dark to-royal text-white">
+          <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8 grid md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-7">
+              <span class="inline-block bg-amber-400 text-navy text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-2">Exclusively in Noida Sectors 9–123</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Expert Home Cleaning &amp; Repairs at Your Doorstep</h1>
+              <p class="text-blue-100 text-xs sm:text-sm mt-2">35 transparent service packages • Verified technicians • Pay Cash or UPI after completion.</p>
+              <div class="flex flex-wrap gap-2.5 mt-4">
+                <button onclick="navigate('all-services')" class="bg-amber-400 hover:bg-amber-300 text-navy font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-lg shadow transition cursor-pointer">Browse 35 Packages</button>
+                <a href="tel:+919569841887" class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-lg transition">Call +91 9569841887</a>
+              </div>
+            </div>
+            <div class="md:col-span-5">
+              <div class="rounded-xl overflow-hidden shadow-2xl border-2 border-white/20 bg-royal-dark aspect-[16/10]">
+                <img src="${PHOTOS.heroTechnician}" alt="URBANFIX Noida Technician" onerror="imgErrorHandler(this)" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEARCH BAR -->
+        <section class="max-w-5xl mx-auto px-4 -mt-5 relative z-10">
+          <div class="bg-white rounded-xl shadow-md border border-slate-200 flex items-center px-3.5 py-2.5 gap-2.5">
+            <svg class="w-5 h-5 text-royal shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+            <input type="text" value="${escapeHtml(searchQuery)}" oninput="onSearchInput(this.value)" placeholder="Search Bathroom, Kitchen, Chimney, Sofa, Carpet, Tap Repair..." class="w-full text-sm text-navy placeholder-slate-400 outline-none bg-transparent" />
+            ${searchQuery ? `<button onclick="onSearchInput('')" class="text-xs font-bold text-slate-400 hover:text-navy">Clear</button>` : ''}
+          </div>
+          ${searchQuery ? renderSearchResultsBox(searchMatches) : ''}
+        </section>
+
+        <!-- SLIDING PROMO CAROUSEL -->
+        <section class="max-w-5xl mx-auto px-4 mt-6">
+          <div class="overflow-hidden rounded-2xl shadow-sm border border-slate-200 bg-white">
+            <div id="bannerTrack" class="banner-track">
+              ${banners.map(b => `
+                <div class="banner-slide grid sm:grid-cols-12 items-center bg-gradient-to-r from-royal to-blue-600 text-white">
+                  <div class="sm:col-span-7 p-5">
+                    <span class="bg-amber-400 text-navy text-[10px] font-extrabold px-2 py-0.5 rounded">${b.badge}</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold mt-2">${b.title}</h2>
+                    <p class="text-xs text-blue-100 mt-1">${b.sub}</p>
+                    <button onclick="navigate('service', '${b.srvId}')" class="mt-3 bg-white text-royal font-extrabold text-xs px-4 py-2 rounded-lg hover:bg-blue-50 transition cursor-pointer">View Packages →</button>
+                  </div>
+                  <div class="sm:col-span-5 h-36 sm:h-44 bg-royal-dark">
+                    <img src="${b.photo}" alt="${escapeHtml(b.title)}" onerror="imgErrorHandler(this)" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPLORE CATEGORIES -->
+        <section class="max-w-5xl mx-auto px-4 mt-7">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-navy">Explore Services in Noida</h2>
+            <button onclick="navigate('all-services')" class="text-xs font-bold text-royal hover:underline">All 35 Packages →</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            ${activeServices.map(srv => `
+              <button onclick="navigate('service', '${srv.id}')" class="bg-white rounded-xl border border-slate-200 p-3 text-left hover:border-royal hover:shadow-md transition cursor-pointer group">
+                <div class="w-full h-24 rounded-lg overflow-hidden bg-slate-100 mb-2.5">
+                  <img src="${srv.photo}" alt="${escapeHtml(srv.name)}" onerror="imgErrorHandler(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                </div>
+                <div class="flex items-center justify-between gap-1">
+                  <h3 class="text-xs sm:text-sm font-extrabold text-navy leading-snug">${escapeHtml(srv.name)}</h3>
+                </div>
+                <p class="text-[11px] font-bold text-royal mt-1">${srv.packages.length} Packages • From ₹${Math.min(...srv.packages.map(p => p.price))}</p>
+              </button>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- FEATURED PACKAGES -->
+        <section class="max-w-5xl mx-auto px-4 mt-8">
+          <h2 class="text-base sm:text-lg font-extrabold text-navy mb-3">Most Booked in Noida</h2>
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${['pkg-b2', 'pkg-k2', 'pkg-s2', 'pkg-p2'].map(id => {
+              const pkg = getAllPackages().find(p => p.id === id);
+              return pkg ? renderPackageCard(pkg) : '';
+            }).join('')}
+          </div>
+        </section>
+
+        <!-- WHY URBANFIX -->
+        <section class="max-w-5xl mx-auto px-4 mt-8 mb-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h2 class="text-base font-extrabold text-navy mb-3">Why Noida Families Trust URBANFIX</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="bg-surface p-3 rounded-xl"><p class="font-extrabold text-royal">Sectors 9–123</p><p class="text-slate-600 mt-1">Dedicated local Noida teams</p></div>
+              <div class="bg-surface p-3 rounded-xl"><p class="font-extrabold text-royal">100% COD</p><p class="text-slate-600 mt-1">Pay cash or UPI after work</p></div>
+              <div class="bg-surface p-3 rounded-xl"><p class="font-extrabold text-royal">Upfront Rates</p><p class="text-slate-600 mt-1">35 fixed-price packages</p></div>
+              <div class="bg-surface p-3 rounded-xl"><p class="font-extrabold text-royal">Verified Staff</p><p class="text-slate-600 mt-1">Background-checked pros</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-navy text-slate-300 text-xs py-7 px-4 mt-8">
+          <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-5">
+            <div>
+              <p class="font-extrabold text-white text-sm">URBANFIX • Noida Home Experts</p>
+              <p class="mt-1.5 text-slate-400">Professional home cleaning, sofa care, kitchen degreasing &amp; plumbing across Noida Sectors 9–123.</p>
+            </div>
+            <div>
+              <p class="font-bold text-white mb-1.5">Support</p>
+              <p>Helpline: <a href="tel:+919569841887" class="text-amber-400 font-bold">+91 9569841887</a></p>
+              <p class="mt-1">Email: homeservicenoida302@gmail.com</p>
+            </div>
+            <div>
+              <p class="font-bold text-white mb-1.5">Quick Links</p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="navigate('all-services')" class="hover:text-white">All Services</button>
+                <button onclick="navigate('my-bookings')" class="hover:text-white">My Bookings</button>
+                <button onclick="navigate('admin')" class="hover:text-amber-400">Admin Panel</button>
+              </div>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function onSearchInput(val) {
+      searchQuery = val;
+      renderCurrentRoute();
+      const input = document.querySelector('#appRoot input[type="text"]');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function renderSearchResultsBox(matches) {
+      if (!matches.length) {
+        return `<div class="mt-2 bg-white rounded-xl border border-slate-200 p-4 text-xs text-slate-500">No service matched "${escapeHtml(searchQuery)}". Try Bathroom, Kitchen, Sofa, Carpet, or Tap.</div>`;
+      }
+      return `
+        <div class="mt-2 bg-white rounded-xl border border-slate-200 p-3 space-y-2.5 shadow-md">
+          <p class="text-xs font-bold text-slate-500">${matches.length} Matching Package(s)</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">${matches.slice(0, 8).map(renderPackageCard).join('')}</div>
+        </div>
+      `;
+    }
+
+    function renderAllServicesView() {
+      const activeServices = appState.services.filter(s => s.active).sort((a, b) => a.order - b.order);
+      return `
+        <div class="max-w-5xl mx-auto px-4 py-5">
+          <button onclick="navigate('home')" class="text-xs font-bold text-royal hover:underline mb-3 inline-flex items-center gap-1">← Back to Home</button>
+          <div class="bg-gradient-to-r from-royal to-amber-400 rounded-2xl p-5 text-white mb-5">
+            <h1 class="text-xl font-extrabold">All Services (${getAllPackages().length} Packages)</h1>
+            <p class="text-xs text-white/90 mt-1">Fixed upfront pricing across Noida Sectors 9–123 • 100% Cash on Delivery</p>
+          </div>
+          <div class="space-y-7">
+            ${activeServices.map(srv => `
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-navy">${escapeHtml(srv.name)} (${srv.packages.length})</h2>
+                    <p class="text-xs text-slate-500">${escapeHtml(srv.tagline)}</p>
+                  </div>
+                  <button onclick="navigate('service', '${srv.id}')" class="text-xs font-bold text-royal hover:underline">Open Category →</button>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  ${srv.packages.map(p => renderPackageCard({ ...p, serviceId: srv.id, serviceName: srv.name })).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServiceDetailView(serviceId) {
+      const srv = appState.services.find(s => s.id === serviceId) || appState.services[0];
+      return `
+        <div class="max-w-5xl mx-auto px-4 py-5">
+          <button onclick="navigate('home')" class="text-xs font-bold text-royal hover:underline mb-3 inline-flex items-center gap-1">← Back to Home</button>
+          <div class="bg-gradient-to-r from-royal via-blue-600 to-amber-400 rounded-2xl p-5 text-white mb-5 grid sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-8">
+              <span class="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Noida Sectors 9–123</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold mt-1.5">${escapeHtml(srv.name)}</h1>
+              <p class="text-xs text-blue-50 mt-1">${escapeHtml(srv.description)}</p>
+            </div>
+            <div class="sm:col-span-4 h-32 rounded-xl overflow-hidden border-2 border-white/25 bg-royal-dark">
+              <img src="${srv.photo}" alt="${escapeHtml(srv.name)}" onerror="imgErrorHandler(this)" class="w-full h-full object-cover" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            ${srv.packages.map(p => renderPackageCard({ ...p, serviceId: srv.id, serviceName: srv.name })).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPackageCard(pkg) {
+      const qty = cart[pkg.id] || 0;
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex justify-between gap-3 shadow-2xs">
+          <div class="flex-1 min-w-0">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-royal">${escapeHtml(pkg.serviceName || '')}</p>
+            <h3 class="text-sm font-extrabold text-navy mt-0.5">${escapeHtml(pkg.name)}</h3>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-base font-extrabold text-royal">₹${pkg.price}</span>
+              <span class="text-[11px] text-slate-400">• ⏱ ${escapeHtml(pkg.duration)}</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${escapeHtml(pkg.desc)}</p>
+          </div>
+          <div class="w-26 shrink-0 flex flex-col items-center gap-1.5">
+            <div class="w-24 h-24 rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+              <img src="${pkg.photo}" alt="${escapeHtml(pkg.name)}" onerror="imgErrorHandler(this)" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+            ${qty === 0
+              ? `<button onclick="addToCart('${pkg.id}')" class="w-24 py-1.5 rounded-lg border-2 border-royal text-royal font-extrabold text-xs hover:bg-royal-light transition cursor-pointer">Add +</button>`
+              : `<div class="w-24 py-1 rounded-lg border-2 border-royal bg-royal-light text-royal font-extrabold text-xs flex items-center justify-around">
+                  <button onclick="decCart('${pkg.id}')" class="px-2">−</button>
+                  <span>${qty}</span>
+                  <button onclick="addToCart('${pkg.id}')" class="px-2">+</button>
+                </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. CART, BOOKING WIZARD (COD NOIDA SECTORS 9-123) & PRINTABLE INVOICE
+    // =========================================================================
+    function openCartModal() {
+      const items = getCartItems();
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+      openModal(`
+        <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="font-extrabold text-navy text-base">Your Cart (${items.reduce((s,i)=>s+i.qty,0)} items)</h2>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-navy font-bold">✕</button>
+        </div>
+        <div class="p-4 space-y-3">
+          ${items.length === 0
+            ? `<p class="text-sm text-slate-500 text-center py-6">Your cart is empty. Add any service package to continue.</p>`
+            : items.map(i => `
+              <div class="flex items-center justify-between gap-2 bg-surface p-2.5 rounded-xl">
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-navy truncate">${escapeHtml(i.pkg.name)}</p>
+                  <p class="text-xs text-royal font-bold">₹${i.lineTotal}</p>
+                </div>
+                <div class="flex items-center gap-2 bg-white border border-royal rounded-lg px-2 py-1 text-xs font-extrabold text-royal">
+                  <button onclick="decCart('${i.pkg.id}'); openCartModal()">−</button>
+                  <span>${i.qty}</span>
+                  <button onclick="addToCart('${i.pkg.id}'); openCartModal()">+</button>
+                </div>
+              </div>
+            `).join('')
+          }
+          ${items.length > 0 ? `
+            <div class="border-t border-slate-200 pt-3 flex items-center justify-between">
+              <span class="text-sm font-bold text-slate-600">Total Payable (100% COD)</span>
+              <span class="text-lg font-extrabold text-royal">₹${total}</span>
+            </div>
+            <button onclick="openCheckoutModal()" class="w-full bg-royal hover:bg-royal-dark text-white font-extrabold py-3 rounded-xl text-sm">Proceed to Book →</button>
+          ` : ''}
+        </div>
+      `);
+    }
+
+    function openCheckoutModal() {
+      const items = getCartItems();
+      if (!items.length) { openCartModal(); return; }
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+      openModal(`
+        <div class="p-4 bg-royal text-white flex items-center justify-between">
+          <div>
+            <h2 class="font-extrabold text-base">Confirm Noida COD Booking</h2>
+            <p class="text-[11px] text-blue-100">Service strictly in Noida Sectors 9–123</p>
+          </div>
+          <button onclick="closeModal()" class="text-white/80 hover:text-white font-bold">✕</button>
+        </div>
+        <form onsubmit="submitBooking(event)" class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="font-bold text-navy block mb-1">Full Name *</label>
+            <input id="bkName" required value="${escapeHtml(currentUser?.name || '')}" placeholder="Customer name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="font-bold text-navy block mb-1">10-Digit Mobile Number *</label>
+            <input id="bkPhone" required maxlength="10" value="${escapeHtml(currentUser?.phone || '')}" placeholder="98XXXXXXXX" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="font-bold text-navy block mb-1">Noida Sector (Sectors 9–123) *</label>
+            <select id="bkSector" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              ${NOIDA_SECTORS.map(sec => `<option ${currentUser?.sector === sec ? 'selected' : ''}>${sec}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-navy block mb-1">Flat / House No. &amp; Tower / Street *</label>
+            <textarea id="bkAddr" required rows="2" placeholder="e.g., Flat 402, Tower B, Lotus Boulevard" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">${escapeHtml(currentUser?.address || '')}</textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="font-bold text-navy block mb-1">Preferred Date</label>
+              <select id="bkDate" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                <option>Today</option><option>Tomorrow</option><option>Day After Tomorrow</option>
+              </select>
+            </div>
+            <div>
+              <label class="font-bold text-navy block mb-1">Time Slot</label>
+              <select id="bkSlot" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs">
+                <option>9:00 AM – 11:00 AM</option><option>11:00 AM – 1:00 PM</option><option>2:00 PM – 4:00 PM</option><option>4:00 PM – 7:00 PM</option>
+              </select>
+            </div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-emerald-800 font-semibold">
+            💵 Payment Mode: 100% Cash / UPI on Delivery after service completion (₹${total})
+          </div>
+          <button type="submit" class="w-full bg-royal hover:bg-royal-dark text-white font-extrabold py-3 rounded-xl text-sm">Confirm Booking (₹${total})</button>
+        </form>
+      `);
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('bkName').value.trim();
+      const phone = document.getElementById('bkPhone').value.replace(/\D/g, '');
+      const sector = document.getElementById('bkSector').value;
+      const address = document.getElementById('bkAddr').value.trim();
+      const date = document.getElementById('bkDate').value;
+      const slot = document.getElementById('bkSlot').value;
+
+      if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone) || address.length < 4) {
+        alert('Please enter a valid Name, 10-digit Indian Mobile Number, and Noida Address.');
+        return;
+      }
+
+      const items = getCartItems();
+      const total = items.reduce((s, i) => s + i.lineTotal, 0);
+      const booking = {
+        id: 'UFX-' + Math.floor(10000 + Math.random() * 89999),
+        name, phone, sector, address, date, slot,
+        items: items.map(i => ({ name: i.pkg.name, qty: i.qty, price: i.pkg.price, lineTotal: i.lineTotal })),
+        total,
+        status: 'Confirmed',
+        technician: 'Rakesh Kumar (Noida Team)',
+        createdAt: new Date().toLocaleString()
+      };
+
+      bookings.unshift(booking);
+      saveJSON(STORAGE_KEYS.BOOKINGS, bookings);
+      cart = {};
+      saveJSON(STORAGE_KEYS.CART, cart);
+      updateCartUI();
+      openInvoiceModal(booking.id);
+      renderCurrentRoute();
+    }
+
+    function openInvoiceModal(bookingId) {
+      const b = bookings.find(x => x.id === bookingId);
+      if (!b) return;
+      const waText = encodeURIComponent(
+        `*New URBANFIX Booking (${b.id})*\nName: ${b.name}\nMobile: ${b.phone}\nAddress: ${b.address}, ${b.sector}\nSlot: ${b.date} | ${b.slot}\nServices:\n` +
+        b.items.map(i => `• ${i.name} x${i.qty} = ₹${i.lineTotal}`).join('\n') +
+        `\nTotal COD: ₹${b.total}`
+      );
+      openModal(`
+        <div class="p-4 bg-emerald-600 text-white text-center">
+          <p class="text-xs font-bold uppercase">Booking Confirmed • 100% COD</p>
+          <h2 class="text-xl font-extrabold mt-0.5">${b.id}</h2>
+        </div>
+        <div class="p-4 space-y-2.5 text-xs">
+          <p><strong>Customer:</strong> ${escapeHtml(b.name)} (+91 ${escapeHtml(b.phone)})</p>
+          <p><strong>Address:</strong> ${escapeHtml(b.address)}, ${escapeHtml(b.sector)}</p>
+          <p><strong>Slot:</strong> ${escapeHtml(b.date)} • ${escapeHtml(b.slot)}</p>
+          <p><strong>Technician:</strong> ${escapeHtml(b.technician)}</p>
+          <div class="border-t border-b border-slate-200 py-2 space-y-1">
+            ${b.items.map(i => `<div class="flex justify-between"><span>${escapeHtml(i.name)} ×${i.qty}</span><strong>₹${i.lineTotal}</strong></div>`).join('')}
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-royal"><span>Total Payable (COD)</span><span>₹${b.total}</span></div>
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a href="https://wa.me/919569841887?text=${waText}" target="_blank" rel="noopener" class="bg-[#25D366] text-white font-extrabold py-2.5 rounded-xl text-center">Send on WhatsApp</a>
+            <button onclick="window.print()" class="border border-royal text-royal font-extrabold py-2.5 rounded-xl">Print Invoice</button>
+          </div>
+          <button onclick="closeModal()" class="w-full bg-navy text-white font-bold py-2.5 rounded-xl">Done</button>
+        </div>
+      `);
+    }
+
+    // =========================================================================
+    // 6. OTP LOGIN, ACCOUNT, BOOKINGS, ADMIN (/admin PIN 1234) & TECHNICIAN
+    // =========================================================================
+    function openAuthModal() {
+      openModal(`
+        <div class="p-4 bg-royal text-white flex justify-between items-center">
+          <h2 class="font-extrabold text-base">Login / Sign Up (Mobile OTP)</h2>
+          <button onclick="closeModal()">✕</button>
+        </div>
+        <div class="p-4 space-y-3 text-xs">
+          <div>
+            <label class="font-bold text-navy block mb-1">Full Name *</label>
+            <input id="authName" placeholder="Your name" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="font-bold text-navy block mb-1">10-Digit Mobile *</label>
+            <input id="authPhone" maxlength="10" placeholder="98XXXXXXXX" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <button onclick="sendSimulatedOtp()" class="w-full bg-royal text-white font-extrabold py-2.5 rounded-lg">Send 4-Digit SMS OTP</button>
+          <div id="otpVerifyBox" class="hidden space-y-2 pt-2 border-t border-slate-200">
+            <label class="font-bold text-navy block">Enter OTP</label>
+            <input id="authOtpInput" maxlength="4" placeholder="Enter 4-digit OTP" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+            <button onclick="verifySimulatedOtp()" class="w-full bg-emerald-600 text-white font-extrabold py-2.5 rounded-lg">Verify &amp; Login</button>
+          </div>
+        </div>
+      `);
+    }
+
+    let pendingOtp = null;
+    function sendSimulatedOtp() {
+      const name = document.getElementById('authName').value.trim();
+      const phone = document.getElementById('authPhone').value.replace(/\D/g, '');
+      if (name.length < 2 || !/^[6-9]\d{9}$/.test(phone)) {
+        alert('Enter your Name and a valid 10-digit mobile number.');
+        return;
+      }
+      pendingOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById('otpVerifyBox').classList.remove('hidden');
+      showToast(`📩 <strong>URBANFIX SMS:</strong> Your OTP for +91 ${phone} is <strong class="text-amber-400">${pendingOtp}</strong>`);
+    }
+
+    function verifySimulatedOtp() {
+      const code = document.getElementById('authOtpInput').value.trim();
+      if (code !== pendingOtp) {
+        alert('Incorrect OTP. Please check the SMS banner above.');
+        return;
+      }
+      currentUser = {
+        name: document.getElementById('authName').value.trim(),
+        phone: document.getElementById('authPhone').value.replace(/\D/g, ''),
+        sector: 'Sector 62, Noida',
+        address: ''
+      };
+      saveJSON(STORAGE_KEYS.USER, currentUser);
+      updateHeaderAuthBtn();
+      closeModal();
+      renderCurrentRoute();
+    }
+
+    function renderMyBookingsView() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 py-6">
+          <h1 class="text-xl font-extrabold text-navy mb-4">My Bookings &amp; Invoices (${bookings.length})</h1>
+          ${bookings.length === 0
+            ? `<div class="bg-white rounded-xl border border-slate-200 p-6 text-center text-sm text-slate-500">No bookings yet. <button onclick="navigate('all-services')" class="text-royal font-bold underline">Browse Services</button></div>`
+            : `<div class="space-y-3">${bookings.map(b => `
+                <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap justify-between items-center gap-3">
+                  <div>
+                    <p class="font-extrabold text-sm text-navy">${b.id} • <span class="text-emerald-600">${escapeHtml(b.status)}</span></p>
+                    <p class="text-xs text-slate-500">${escapeHtml(b.date)} | ${escapeHtml(b.slot)} • ${escapeHtml(b.sector)}</p>
+                    <p class="text-xs font-bold text-royal mt-1">₹${b.total} (${b.items.length} item/s)</p>
+                  </div>
+                  <button onclick="openInvoiceModal('${b.id}')" class="bg-royal text-white text-xs font-bold px-3.5 py-2 rounded-lg">View Invoice</button>
+                </div>
+              `).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderMyAccountView() {
+      if (!currentUser) {
+        return `<div class="max-w-md mx-auto px-4 py-10 text-center bg-white rounded-2xl border border-slate-200 mt-6"><p class="font-extrabold text-navy mb-3">Sign in to manage your Noida profile</p><button onclick="openAuthModal()" class="bg-royal text-white font-bold px-5 py-2.5 rounded-xl text-sm">Login with OTP</button></div>`;
+      }
+      return `
+        <div class="max-w-xl mx-auto px-4 py-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+            <h1 class="text-lg font-extrabold text-navy">My Profile &amp; Noida Address</h1>
+            <p class="text-xs text-slate-500">Signed in as <strong>${escapeHtml(currentUser.name)}</strong> (+91 ${escapeHtml(currentUser.phone)})</p>
+            <select id="profSector" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+              ${NOIDA_SECTORS.map(s => `<option ${currentUser.sector === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <textarea id="profAddr" rows="2" placeholder="Saved Flat / Society Address" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">${escapeHtml(currentUser.address || '')}</textarea>
+            <div class="flex gap-2">
+              <button onclick="saveProfileAddr()" class="bg-royal text-white font-bold px-4 py-2 rounded-lg text-xs">Save Address</button>
+              <button onclick="logoutUser()" class="border border-red-500 text-red-600 font-bold px-4 py-2 rounded-lg text-xs">Logout</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveProfileAddr() {
+      currentUser.sector = document.getElementById('profSector').value;
+      currentUser.address = document.getElementById('profAddr').value.trim();
+      saveJSON(STORAGE_KEYS.USER, currentUser);
+      showToast('✅ Saved Noida address to your profile.');
+    }
+
+    function renderInfoView(title, body) {
+      return `
+        <div class="max-w-3xl mx-auto px-4 py-8">
+          <button onclick="navigate('home')" class="text-xs font-bold text-royal hover:underline mb-3">← Back to Home</button>
+          <div class="bg-white rounded-2xl border border-slate-200 p-6">
+            <h1 class="text-xl font-extrabold text-navy mb-2">${title}</h1>
+            <p class="text-sm text-slate-600 leading-relaxed">${body}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderContactView() {
+      return renderInfoView(
+        'Contact URBANFIX Noida',
+        'Phone & WhatsApp Support: +91 9569841887 | Email: homeservicenoida302@gmail.com | Service Coverage: Noida Sectors 9 to 123 (8:00 AM – 8:00 PM daily).'
+      );
+    }
+
+    function renderAdminView() {
+      if (!adminUnlocked) {
+        return `
+          <div class="max-w-sm mx-auto px-4 py-10">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center space-y-3 shadow-sm">
+              <h1 class="text-lg font-extrabold text-navy">Admin Panel (/admin)</h1>
+              <p class="text-xs text-slate-500">Default Owner PIN: <strong>1234</strong></p>
+              <input id="adminPinInput" type="password" placeholder="Enter PIN" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm text-center" />
+              <button onclick="unlockAdmin()" class="w-full bg-royal text-white font-extrabold py-2.5 rounded-lg text-sm">Unlock Admin Panel</button>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h1 class="text-xl font-extrabold text-navy">URBANFIX Admin Panel</h1>
+            <div class="flex gap-2">
+              <button onclick="resetAdminRates()" class="border border-red-500 text-red-600 text-xs font-bold px-3 py-1.5 rounded-lg">Reset 35 Default Rates</button>
+              <button onclick="adminUnlocked=false; sessionStorage.removeItem(STORAGE_KEYS.ADMIN_UNLOCKED); renderCurrentRoute()" class="bg-slate-200 text-navy text-xs font-bold px-3 py-1.5 rounded-lg">Lock</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-4">
+            <h2 class="font-extrabold text-sm text-navy mb-2">Price Editor (All 35 Packages)</h2>
+            <div class="space-y-2 max-h-96 overflow-y-auto">
+              ${getAllPackages().map(p => `
+                <div class="flex items-center justify-between gap-2 bg-surface p-2.5 rounded-lg text-xs">
+                  <div><strong>${escapeHtml(p.name)}</strong> <span class="text-slate-500">(${escapeHtml(p.serviceName)})</span></div>
+                  <div class="flex items-center gap-2">
+                    <input type="number" value="${p.price}" onchange="updatePkgPrice('${p.serviceId}','${p.id}',this.value)" class="w-20 border border-slate-300 rounded px-2 py-1 font-bold text-royal" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function unlockAdmin() {
+      if (document.getElementById('adminPinInput').value.trim() === '1234') {
+        adminUnlocked = true;
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_UNLOCKED, '1');
+        renderCurrentRoute();
+      } else {
+        alert('Incorrect PIN. Use 1234.');
+      }
+    }
+
+    function updatePkgPrice(srvId, pkgId, newPrice) {
+      const srv = appState.services.find(s => s.id === srvId);
+      const pkg = srv?.packages.find(p => p.id === pkgId);
+      const val = parseInt(newPrice, 10);
+      if (pkg && !isNaN(val) && val > 0) {
+        pkg.price = val;
+        saveJSON(STORAGE_KEYS.STATE, appState);
+        showToast(`✅ Updated "${pkg.name}" rate to ₹${val}`);
+      }
+    }
+
+    function resetAdminRates() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveJSON(STORAGE_KEYS.STATE, appState);
+      renderCurrentRoute();
+      showToast('🔄 Restored all 35 default package prices.');
+    }
+
+    function renderEmployeeView() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 py-6 space-y-4">
+          <h1 class="text-xl font-extrabold text-navy">Technician Job Dashboard (Noida)</h1>
+          ${bookings.length === 0
+            ? `<div class="bg-white rounded-xl border border-slate-200 p-6 text-sm text-slate-500">No active Noida jobs assigned yet.</div>`
+            : bookings.map(b => `
+              <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-wrap justify-between items-center gap-3 text-xs">
+                <div>
+                  <p class="font-extrabold text-sm text-navy">${b.id} • ${escapeHtml(b.name)} (+91 ${escapeHtml(b.phone)})</p>
+                  <p class="text-slate-600">${escapeHtml(b.address)}, ${escapeHtml(b.sector)} • ${escapeHtml(b.date)} (${escapeHtml(b.slot)})</p>
+                  <p class="font-bold text-royal mt-1">Collect COD: ₹${b.total} • Status: ${escapeHtml(b.status)}</p>
+                </div>
+                <button onclick="markJobDone('${b.id}')" class="bg-emerald-600 text-white font-bold px-3.5 py-2 rounded-lg">${b.status === 'Completed' ? 'Completed ✓' : 'Mark Completed'}</button>
+              </div>
+            `).join('')
+          }
+        </div>
+      `;
+    }
+
+    function markJobDone(id) {
+      const b = bookings.find(x => x.id === id);
+      if (b) {
+        b.status = 'Completed';
+        saveJSON(STORAGE_KEYS.BOOKINGS, bookings);
+        renderCurrentRoute();
+      }
+    }
+
+    function startBannerSlider() {
+      const track = document.getElementById('bannerTrack');
+      if (!track) return;
+      bannerIndex = 0;
+      bannerTimer = setInterval(() => {
+        bannerIndex = (bannerIndex + 1) % 3;
+        track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+      }, 4000);
+    }
+
+    // Boot App
+    renderCurrentRoute();
+  </script>
 </body>
 </html>
